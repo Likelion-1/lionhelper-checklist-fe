@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import useCourseStore from "../../store/useCourseStore";
-// import useCourseStore from "../../store/useCourseStore";
 import {
   Wrapper,
   DropdownContainer,
+  SelectedText,
   DropdownIcon,
   DropdownList,
   DropdownItem,
@@ -15,7 +15,7 @@ const CourseDropDown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
-    fetchCourseItems(); // 데이터 가져오기
+    fetchCourseItems();
   }, [fetchCourseItems]);
 
   const handleCourseSelect = (course) => {
@@ -25,14 +25,18 @@ const CourseDropDown = () => {
 
   return (
     <Wrapper>
-      <DropdownContainer onClick={() => setDropdownOpen(!dropdownOpen)}>
-        {selectedCourse}
+      <DropdownContainer onClick={() => setDropdownOpen((v) => !v)}>
+        <SelectedText title={selectedCourse}>{selectedCourse}</SelectedText>
         <DropdownIcon />
         <DropdownList isOpen={dropdownOpen}>
           {courseItems.map((course) => (
             <DropdownItem
               key={course}
-              onClick={() => handleCourseSelect(course)}
+              onClick={(e) => {
+                e.stopPropagation(); 
+                handleCourseSelect(course);
+              }}
+              title={course} 
             >
               {course}
             </DropdownItem>
